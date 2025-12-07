@@ -6,61 +6,72 @@
 /*   By: ufo <ufo@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 09:34:32 by ufo               #+#    #+#             */
-/*   Updated: 2025/09/22 11:24:16 by ufo              ###   ########.fr       */
+/*   Updated: 2025/11/30 16:57:01 by ufo              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include <iostream>
 #include <vector>
 #include <list>
+#include <string>
 #include "easyfind.hpp"
 
-static void title(const char* t) {
-    std::cout << "\n=== " << t << " ===\n";
+static void printTitle(std:: string title) {
+    std::cout << "\n" <<  "================" << title << "==============" << "\n";
 }
 
 int main() {
-    // Test with vector
-    title("Vector test");
-    std::vector<int> vec;
-    vec.push_back(1);
-    vec.push_back(2);
-    vec.push_back(3);
-    vec.push_back(4);
+
+    ///======================================= vector =======================================
+    printTitle("vector check");
+    std::vector<int> arr;
+    int lostElem = 30;
+    arr.push_back(10);
+    arr.push_back(20);
+    arr.push_back(30);
+    arr.push_back(40);
 
     try {
-        std::vector<int>::iterator it = easyfind(vec, 3);
-        std::cout << "Found in vector: " << *it << std::endl;
-    } catch (std::exception &e) {
-        std::cout << e.what() << std::endl;
+        std::vector<int>::iterator iter = easyfind(arr, lostElem);
+        std::cout << " Vector is success iter == " << *iter << std::endl;
+    } catch(std::exception &err) {
+        std::cout << lostElem << " " << err.what();
+        std::cout << " Vector is Failured" << std::endl;
     }
 
+    lostElem += 2;
+    
     try {
-        easyfind(vec, 99);
-    } catch (std::exception &e) {
-        std::cout << "Vector: " << e.what() << std::endl;
+        std::vector<int>::iterator iter = easyfind(arr, lostElem);
+        std::cout << "Vector is success iter == " << *iter << std::endl;
+    } catch(std::exception &err) {
+        std::cout << lostElem  << " " << err.what();
+        std::cout << " Vector is Failured" << std::endl;
     }
 
-    // Test with list
-    title("List test");
-    std::list<int> lst;
+    ///======================================= list =======================================
+    printTitle("list");
+    lostElem = 42;
+    
+    std::list <int> lst;
+    lst.push_back(11);
+    lst.push_back(22);
+    lst.push_back(33);
     lst.push_back(42);
-    lst.push_back(7);
-    lst.push_back(19);
-
+    
     try {
-        std::list<int>::iterator it = easyfind(lst, 42);
-        std::cout << "Found in list: " << *it << std::endl;
-    } catch (std::exception &e) {
-        std::cout << e.what() << std::endl;
+        std::list <int>::iterator iter = easyfind(lst, lostElem);
+        std::cout << "list is successed " << *iter << "is inside list" << std::endl;
+    } catch (std::exception& err) {
+        std::cout << "list is Failured" << " " << err.what() << std::endl;
     }
 
-    try {
-        easyfind(lst, 123);
-    } catch (std::exception &e) {
-        std::cout << "List: " << e.what() << std::endl;
-    }
+    lostElem = 111;
 
-    return 0;
+    try {
+        std::list <int>::iterator iter = easyfind(lst, lostElem);
+        std::cout << "list is successed " << *iter << " is inside list" << std::endl;
+    } catch (std::exception& err) {
+        std::cout << "list is Failured" << " " << err.what() << std::endl;
+    }
 }
